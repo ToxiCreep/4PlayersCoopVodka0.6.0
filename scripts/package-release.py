@@ -41,8 +41,8 @@ def source_entries(directory, *, vendored=False):
         yield path
 
 
-def rust_notices(sources):
-    with (sources / 'larp/Cargo.lock').open('rb') as lock_file:
+def rust_notices(sources, host='larp', vendor=None):
+    with (sources / host / 'Cargo.lock').open('rb') as lock_file:
         packages = tomllib.load(lock_file)['package']
     entries = {}
     index = ['# Rust dependency notices', '', '| Package | SPDX license expression |',
@@ -51,7 +51,7 @@ def rust_notices(sources):
         if not package.get('source', '').startswith('registry+'):
             continue
         crate = f"{package['name']}-{package['version']}"
-        directory = sources / 'vendor' / crate
+        directory = (vendor or sources / 'vendor') / crate
         with (directory / 'Cargo.toml').open('rb') as manifest:
             metadata = tomllib.load(manifest)['package']
         index.append(f"| {crate} | `{metadata.get('license', 'See upstream license file')}` |")

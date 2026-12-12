@@ -9,7 +9,7 @@ labels: bug
 A clear and concise description of what happened.
 
 ## Steps to Reproduce
-1. Launch the game with `Play-Coop.cmd`
+1. Launch the game with `Play-Vodka-Coop.cmd`
 2. ...
 3. ...
 
@@ -17,7 +17,7 @@ A clear and concise description of what happened.
 What you expected to happen instead.
 
 ## Setup Details
-- **Launcher / Host:** (e.g., `larp-coop.exe` full release / plugin-only)
+- **VODKA and co-op versions:**
 - **Number of active clones:** (1 / 2 / 3)
 - **Devices used:** (e.g., PS4 controller + Xbox controller + Keyboard)
 - **Using Parsec / remote play?** (Yes / No)

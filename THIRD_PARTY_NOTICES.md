@@ -2,6 +2,10 @@
 
 4PlayersCoop-owned code and the co-op changes authored for this project are licensed under **GPL-3.0-or-later**, at your option. See [LICENSE](LICENSE) for the GNU General Public License version 3. Upstream code and third-party material retain their original licenses and copyright notices.
 
+## VODKA integration
+
+The Windows add-on includes a modified [VODKA 0.6.0](https://github.com/skuza-oss/vodka/tree/88d765f726927340520885a15d95ec960cc3e2ce) host by skuza and contributors, GPL-3.0-or-later. ToxiCreep adapted the ScriptHook and input patches by vyksav for this host on 2026-12-11. See [BUILD-VODKA.md](BUILD-VODKA.md) and the accompanying source archive for the full host, licenses and build scripts. The original LARP executable is not part of the VODKA download.
+
 ## LARP
 
 - **LarpCity / LARP** by its contributors, based on CNF LARP and VIctory. The upstream base is [LarpCity v1.2.4](https://github.com/larpcity/larp/tree/00af3db58c7dd218888584cac1f94c7232286f49), under GPL-3.0-or-later. See the [upstream credits](https://github.com/larpcity/larp/blob/00af3db58c7dd218888584cac1f94c7232286f49/README.md#credits-contributors--license) and [license text](licenses/LARP-GPL-3.0.txt). [BUILD.md](BUILD.md) explains how to build with the [reconstructed v1.0.0 patch](patches/larp-v1.0.0-reconstructed.patch) or the [development patch](patches/larp-v1.2.4-coop.patch).
@@ -21,4 +25,4 @@
 
 `runtime/shvi/natives/1794606036.json` contains **GTA VI NativeDB from ScriptHook VI**, licensed under **CC BY 4.0** for the rights held by its contributors. It is an unmodified copy of [`native_table_full.json`](https://github.com/modpapi/scripthook-vi/blob/78032d49a1e67941f370962707bb324670f82ca1/nativedb/db/1794606036/native_table_full.json) shipped under its runtime filename. See the [license](licenses/NativeDB-CC-BY-4.0.txt) and the [upstream notes on attribution and data provenance](licenses/NativeDB-README.md).
 
-The mod package uses an existing LarpCity installation. Game files, game assets, and separately supplied DirectX Agility SDK, Visual C++ Redistributable, DLSS, and FSR binaries are outside this package. GTA VI and third-party trademarks are subject to their owners' rights.
+The VODKA add-on uses an existing VODKA installation. Game files, game assets, and separately supplied DirectX Agility SDK, Visual C++ Redistributable, DLSS, and FSR binaries are outside this package. GTA VI and third-party trademarks are subject to their owners' rights.

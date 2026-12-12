@@ -1,186 +1,37 @@
-<div align="center">
+# 4PlayersCoop for VODKA 0.6.0
 
-# // 4 PLAYERS CO-OP — GTA VI
+**[Download for Windows x64](https://github.com/ToxiCreep/4PlayersCoopVodka0.6.0/releases/download/v0.6.0-coop.1/Vodka-Coop-0.6.0-coop.1-Windows-x64.zip)** · [Release files and checksums](https://github.com/ToxiCreep/4PlayersCoopVodka0.6.0/releases/tag/v0.6.0-coop.1) · [Español](#español)
 
-**Turn GTA VI Story Mode into a seamless 2, 3, or 4-player co-op experience — locally or online via Parsec.**  
-*Created by **[@vyksav](https://x.com/vyksav)***
+Play GTA VI Story Mode locally on one shared screen. This community port integrates [vyksav's 4PlayersCoop](https://github.com/vyksav/4PlayersCoop) into [skuza's VODKA 0.6.0](https://git.gtahub.st/skuza/vodka/releases/tag/v0.6.0). It adds ScriptHook VI startup, individual controller routing and a dedicated F8 shortcut while retaining VODKA's renderer.
 
-<p>
-  <img alt="Players" src="https://img.shields.io/badge/Players-2%20%E2%80%A2%203%20%E2%80%A2%204%20Co--op-F58C1A?style=for-the-badge">
-  <img alt="Target" src="https://img.shields.io/badge/Target-GTA%20VI%201.0.2.1%20(LARP)-1F232A?style=for-the-badge">
-  <img alt="Scope" src="https://img.shields.io/badge/Mode-Story%20%2F%20Offline%20Only-2EA043?style=for-the-badge">
-  <img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-Welcome-3B82F6?style=for-the-badge">
-</p>
+## English
 
-<p>
-  <a href="#preview">Preview</a> •
-  <a href="#what-is-4-players-co-op">About</a> •
-  <a href="#features">Features</a> •
-  <a href="#quick-installation">Install</a> •
-  <a href="#play-online-with-friends-parsec">Play Online (Parsec)</a> •
-  <a href="#controls">Controls</a> •
-  <a href="#known-issues--beta-features">Known Issues</a> •
-  <a href="#contact--community">Contact</a>
-</p>
+1. Start Story Mode once with a working **VODKA 0.6.0** installation on Windows x64 with NVIDIA RTX and your own Xbox Series build **1.0.2.1**. Keep VODKA outside the game folder. Close the game.
+2. Extract the **Windows-x64.zip** release directly beside `vodka.exe`. You should see `Play-Vodka-Coop.cmd`, `vodka-coop.exe` and the `coop` folder alongside it. GitHub's source archives require compilation.
+3. Double-click **Play-Vodka-Coop.cmd**. Let the first graphics preparation finish, select your local profile and enter Story Mode.
+4. Press **F8**, **L3 + R3** or **RB + D-pad Left**. Create **Clone 1** for a second player. In **Device**, assign a separate input to each player, e.g. Controller 1 for Protagonist and Keyboard for Clone 1. Enable **Dynamic camera** after creating the clone. Clone 2 and Clone 3 add players three and four.
 
-</div>
+Navigate with the arrow keys, Enter and Backspace. F9 shows performance and F10 opens VODKA settings. Use the regular launcher for solo play. Run one version at a time because they share a shader cache.
 
----
+**Saves.** On first launch, the script copies local saves, storage, bindings and graphics settings if available. Co-op progress stays in `coop/data` and never syncs back. Use `Play-Vodka-Coop.cmd -Fresh` on first launch to skip importing saves and storage. Back up `coop/data` before removing the add-on.
 
-## Preview
+**Testing.** The development build reached Story Mode at 1440p with DLSS frame generation 2×, displayed the menu, detected a USB DualSense and created a keyboard-controlled clone. Three or four simultaneous players, other versions and long sessions are unverified. Performance varies. Only the included co-op plugin is loaded by this launcher.
 
-<div align="center">
-  <img src="docs/GTAVI-Coop-Image1.jpg" alt="4 Players Co-op Mod — In-Game Preview 1" width="90%">
-  <br><br>
-  <table>
-    <tr>
-      <td width="50%"><img src="docs/GTAVI-Coop-Image2.jpg" alt="4 Players Co-op Mod — In-Game Preview 2" width="100%"></td>
-      <td width="50%"><img src="docs/GTAVI-Coop-Image3.jpg" alt="4 Players Co-op Mod — In-Game Preview 3" width="100%"></td>
-    </tr>
-  </table>
-</div>
+**Troubleshooting.** Run `Play-Vodka-Coop.cmd -Check` from a terminal to check paths and game version without starting the game. If F8 does nothing, check that you used the co-op shortcut and reached Story Mode. See `coop/logs/vodka.err.log` and `coop/runtime/shvi/shvi.log`. Remove private paths before sharing logs.
 
-<div align="center">
-  <a href="https://www.youtube.com/watch?v=LuQS2LR_EJQ">
-    <img src="https://i.ytimg.com/vi/LuQS2LR_EJQ/hqdefault.jpg" alt="4 Players Co-op video review" width="480">
-  </a>
-  <br>
-  <a href="https://www.youtube.com/watch?v=LuQS2LR_EJQ">Watch the review on YouTube</a>
-</div>
+## Español
 
----
+1. Inicia una vez el modo historia con **VODKA 0.6.0**, Windows x64, una NVIDIA RTX y tu copia de Xbox Series **1.0.2.1**. Instala Vodka fuera de la carpeta del juego. Cierra el juego.
+2. [Descarga el ZIP para Windows](https://github.com/ToxiCreep/4PlayersCoopVodka0.6.0/releases/download/v0.6.0-coop.1/Vodka-Coop-0.6.0-coop.1-Windows-x64.zip) y extráelo junto a `vodka.exe`. Deben quedar ahí `Play-Vodka-Coop.cmd`, `vodka-coop.exe` y la carpeta `coop`.
+3. Abre **Play-Vodka-Coop.cmd**, espera a que termine la preparación gráfica y entra en el modo historia.
+4. Pulsa **F8**, **L3 + R3** o **RB + izquierda en la cruceta**. Crea **Clone 1**. En **Device**, elige un dispositivo distinto para cada jugador. Por ejemplo, usa el DualSense para **Protagonist** y el teclado para **Clone 1**. Activa **Dynamic camera** después de crear el clon.
 
-## What is 4 Players Co-op?
+El primer inicio copia tus partidas, almacenamiento y ajustes disponibles. El progreso del cooperativo se guarda aparte en `coop/data`. Para empezar sin importar partidas, ejecuta `Play-Vodka-Coop.cmd -Fresh` la primera vez. Usa el lanzador original para jugar solo. Ambas versiones comparten la caché, así que abre una a la vez.
 
-**4 Players Co-op** is an open-source Story Mode mod for **GTA VI** (running on **ScriptHook VI** + **LARP**) that lets you roam, fight, and drive across the world **together with friends on the same screen** — without needing any online servers.
+Con la compilación de desarrollo comprobamos el menú, la detección del DualSense y la creación del primer clon con teclado. Queda por verificar la estabilidad con tres o cuatro jugadores. Si tienes problemas, ejecuta `Play-Vodka-Coop.cmd -Check` en una terminal. Los registros están en `coop/logs` y `coop/runtime/shvi/shvi.log`.
 
-### Play with 2, 3, or 4 Players — Effortlessly
-You don't need a full 4-player lobby to enjoy the mod:
-- **2 Players:** Spawn `Clone 1` (`P1` + `P2`).
-- **3 Players:** Spawn `Clone 1` and `Clone 2` (`P1` + `P2` + `P3`).
-- **4 Players:** Spawn all 3 clones (`P1` + `P2` + `P3` + `P4`).
-- **Solo Testing:** Enable `Testing` in the Co-op Menu to switch between `P1`–`P4` using a single controller.
+## Source and credits
 
-The **Dynamic Shared Camera**, **per-player input routing**, **auto-aim**, and **overhead `P1–P4` badges** automatically scale to however many players are active.
+[VODKA build instructions](BUILD-VODKA.md) · [Host patch](patches/vodka-v0.6.0-coop.patch) · [Original LARP documentation](UPSTREAM.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [GPL-3.0-or-later](LICENSE)
 
----
-
-## Features
-
-| Category | What's Included |
-| :--- | :--- |
-| **Dynamic Shared Camera** | Automatically frames every active player smoothly, zooms out as the squad spreads out, and adapts when everyone boards the same vehicle. |
-| **Per-Player Input Routing** | Mix and match **Controllers (Xbox / PlayStation)** and **Keyboard + Mouse** freely from the in-game menu. |
-| **Sticky Auto-Aim & Target Switching** | Active for `P1` when Dynamic Camera is on, and always active for clones — with color-coded lock-on reticles and manual target switching (`Q/E`, `LB/RB`, `L1/R1`, or Right Stick). |
-| **Weapons & Shared Pickups** | Real GTA VI weapon loadouts, direct weapon selection per clone, one-click `Copy protagonist weapons`, and ground item pickups with optional **Team** sharing. |
-| **Overhead `P1–P4` Badges** | Color-coded player tags anchored directly to each character's `skel_head` bone so they stay locked above heads while running, crouching, or driving. |
-| **Vehicles & Squad Safety** | Clones can drive (steering, boost, brake, smooth reverse) or ride as passengers with drive-by shooting. Friendly fire is disabled both ways (`P1 ↔ Clones`). |
-| **Revive, Reunite & Break-Free** | Downed clones stay down until manually revived from the menu (`Clone X -> Revive`), auto-reunite on protagonist respawn/arrest/teleport, and can break free from grabs/animals. |
-| **Controller-Friendly Overlay Menu** | Translucent dark UI navigable entirely by controller or keyboard (`F8`, `RB + D-Pad Left`, or `L3 + R3`). |
-
----
-
-## Source and build
-
-- [Source revisions and build instructions](BUILD.md)
-- [LARP v1.0.0 release reconstruction](patches/larp-v1.0.0-reconstructed.patch) and [LARP development patch](patches/larp-v1.2.4-coop.patch)
-- [ScriptHook VI patch](patches/scripthook-vi-coop.patch) and [MinHook patch](patches/minhook-coop.patch)
-- [GPL-3.0-or-later](LICENSE) and [third-party licenses and credits](THIRD_PARTY_NOTICES.md)
-
-## Quick Installation
-
-> **Zero compiling required.** Just drop the release files into your existing LarpCity folder and play.
->
-> **Compatibility:** This mod was developed and tested with **LarpCity v1.2.4**. Compatibility with newer versions is not guaranteed.
-
-### Option A — Full Co-op Experience *(Recommended)*
-Includes the **Dynamic Shared Camera** and **exclusive host input routing**.
-
-1. Make sure you have a working **LarpCity v1.2.4** setup (with `game-dir.txt` configured via `configure.cmd`).
-2. Download **`4PlayersCoop-v1.0-Release.zip`** from the **[Releases](../../releases)** tab.
-3. Extract the ZIP directly into your **LarpCity** folder (next to `game-dir.txt` and `bin/`).
-4. **Important:** Move `larp-coop.exe` into the `bin/` folder of your LarpCity installation. Leaving it in the root folder may cause a startup failure (exit code 1).
-5. Double-click **`Play-Coop.cmd`** to launch GTA VI with Co-op enabled.
-
-### Option B — Plugin Only *(Existing ScriptHook VI Setup)*
-If you already run ScriptHook VI on your own LARP host:
-1. Copy `runtime/shvi/plugins/story_probe.asi` into your `shvi/plugins/` directory.
-2. *(Note: Dynamic Camera and exclusive protagonist device routing require `larp-coop.exe` from Option A.)*
-
----
-
-## Play Online with Friends (Parsec)
-
-Want to play with friends over the internet? You don't need any networking setup — we strongly recommend using a low-latency remote desktop tool like **[Parsec](https://parsec.app/)** (or **Moonlight + Sunshine**):
-
-1. Launch the game on the host PC using **`Play-Coop.cmd`**.
-2. Invite 1, 2, or 3 friends to your **Parsec** room.
-3. In Parsec's host permissions, grant each friend access **only to the device they will play with**:
-   - **Gamepad only** for controller players.
-   - **Keyboard / Mouse** if one friend plays on keyboard.
-4. Press **`F8`** (or **`RB + D-Pad Left`** / **`L3 + R3`**) to open the Co-op Menu:
-   - Create `Clone 1` (and `Clone 2` / `Clone 3` as needed).
-   - Assign each friend's controller or keyboard under **`Clone X -> Device`**.
-   - Assign your own controller/keyboard under **`Protagonist -> Device`**.
-   - Turn on **`Dynamic camera`**.
-5. Jump in — your friends don't need to install the game or any mod files!
-
----
-
-## Controls
-
-### Co-op Menu
-| Action | Keyboard | Controller |
-| :--- | :--- | :--- |
-| **Open / Close Menu** | `F8` | `RB + D-Pad Left` or `L3 + R3` |
-| **Navigate** | `Arrow Keys` | `D-Pad` or `Left Stick` |
-| **Confirm / Select** | `Enter` | `A` / `Cross` |
-| **Back / Close** | `Backspace` | `B` / `Circle` |
-
-### Gameplay
-| Action | Keyboard | Controller |
-| :--- | :--- | :--- |
-| **Move / Drive** | `W A S D` | `Left Stick` / `RT` & `LT` |
-| **Aim / Fire** | `Right Click` / `Left Click` *(or `C` / `G`)* | `LT` (`L2`) / `RT` (`R2`) |
-| **Switch Auto-Aim Target** | `Q` / `E` | `LB` / `RB` (`L1` / `R1`) or `Right Stick` |
-| **Cycle Weapon (Clones)** | `Tab` | `LB` / `L1` |
-| **Enter / Exit Vehicle** | `F` | `Y` / `Triangle` |
-| **Jump** | `Space` | `A` / `Cross` |
-| **Break Free (Grabs / Animals)** | `Space` / `E` | `X` / `Square` / `B` / `Circle` |
-
----
-
-## Known Issues & Beta Features
-
-- **Appearance Borrowing (`[Beta]`):** Reusing a live street NPC (`Clone X -> Change appearance (NPC)`) can cause vehicle ejection/carjacking or ambient AI quirks. **Default Jason clones are recommended for the cleanest experience.**
-- **Story Characters (`[Beta]`):** Characters shown under `Clone X -> Story Characters` depend on your current story progress. In early chapters, only registered characters appear and some (such as Lucia before her wardrobe streams in) may appear without textures.
-- **Intermittent Host/Engine Crashes:** Under LARP, occasional worker-thread crashes (`0xc0000005` in the host image) can occur independently of the mod, especially with 3 active clones during heavy streaming.
-- **Target Build:** Built and verified for GTA VI Xbox Series build `1.0.2.1` (PE timestamp `1794606036`) under LARP `1.2.4` + ScriptHook VI.
-
----
-
-## Contributing & Bug Reports
-
-This is a community-driven project — **anyone is welcome to report a bug, suggest a feature, or open a Pull Request!**
-
-- **Report a Bug:** Open an issue in the **[Issues](../../issues)** tab and attach your `shvi.log` (plus `crashes.log` if the game crashed).
-- **Contribute Code:** Check out **[CONTRIBUTING.md](CONTRIBUTING.md)** for repository layout, MSBuild instructions, and how to run the offline regression suite (`coop_regression.exe`).
-
----
-
-## Contact & Community
-
-Have questions, feedback, or clips of your co-op sessions? Reach out anytime:
-
-- **X / Twitter:** [@vyksav](https://x.com/vyksav)
-- **Fluxer:** `vyksav#5238`
-- **GitHub:** Open an [Issue](../../issues) or [Pull Request](../../pulls)
-
----
-
-<div align="center">
-  <sub>
-    Offline single-player story mode research project. Contains no proprietary game files.<br>
-    Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.
-  </sub>
-</div>
+Original mod by **vyksav**. VODKA by **skuza** and contributors. VODKA integration by **ToxiCreep**. Thanks to ScriptHook VI, LarpCity and VIctory contributors. This independent project distributes no game files, saves or proprietary graphics runtimes.
